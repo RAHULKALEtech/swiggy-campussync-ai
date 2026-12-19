@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Swiggy CampusSync AI — Complete Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm 12mm 11mm 12mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
+    color: #282c3f;
+    background: #ffffff;
+    line-height: 1.33;
+    font-size: 8.2pt;
+  }
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    height: 266mm;
+    background: linear-gradient(155deg, #111218 0%, #1d2030 58%, #282c3f 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 36px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-orb-1 {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(252,128,25,0.42) 0%, rgba(252,128,25,0) 70%);
+    top: -80px;
+    right: -80px;
+  }
+  .cover-orb-2 {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,181,122,0.22) 0%, rgba(255,181,122,0) 70%);
+    bottom: -60px;
+    left: -50px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fc8019 0%, #ff5a1f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20pt;
+    letter-spacing: -0.5px;
+    box-shadow: 0 10px 28px rgba(252,128,25,0.4);
+  }
+  .tag-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(252,128,25,0.2);
+    border: 1px solid rgba(252,128,25,0.5);
+    color: #ffb57a;
+    font-size: 8.2pt;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 800;
+    line-height: 1.08;
+    margin: 18px 0 14px 0;
+    letter-spacing: -0.8px;
+  }
+  .cover-title span { color: #fc8019; }
+  .cover-tagline {
+    font-size: 14.5pt;
+    font-weight: 500;
+    color: #d8dce5;
+    margin: 0 0 22px 0;
+  }
+  .cover-sub {
+    font-size: 10.6pt;
+    color: #b5bcca;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .cover-stat strong {
+    display: block;
+    font-size: 16pt;
+    color: #ff933d;
+    font-weight: 800;
+  }
+  .cover-stat span {
+    font-size: 7.6pt;
+    color: #d8dce5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .cover-meta {
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.6pt;
+    color: #b5bcca;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-meta strong { color: #ffffff; }
+
+  /* Content Headings */
+  .section {
+    margin-bottom: 12px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .eyebrow {
+    font-size: 7.2pt;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: #fc8019;
+    margin-bottom: 2px;
+  }
+  h1.sec-title {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #1a1c26;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.4px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #fc8019;
+  }
+  h2 {
+    font-size: 10.6pt;
+    font-weight: 800;
+    color: #1a1c26;
+    margin: 10px 0 4px 0;
+  }
+  h3 {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #282c3f;
+    margin: 4px 0 2px 0;
+  }
+  p { margin: 3px 0 5px 0; }
+  ul { margin: 3px 0 6px 0; padding-left: 16px; }
+  li { margin-bottom: 2.5px; }
+
+  /* Callouts & Cards */
+  .callout {
+    background: #fff7f0;
+    border-left: 4px solid #fc8019;
+    border-radius: 0 10px 10px 0;
+    padding: 8px 12px;
+    margin: 7px 0;
+    break-inside: avoid;
+  }
+  .callout-dark {
+    background: #1a1c26;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    break-inside: avoid;
+  }
+  .callout-dark h3 { color: #ffb57a; margin-top: 0; }
+  .callout-dark p { color: #d8dce5; }
+  .callout-info {
+    background: #eef2ff;
+    border-left: 4px solid #4f46e5;
+    border-radius: 0 10px 10px 0;
+    padding: 7px 11px;
+    margin: 6px 0;
+    break-inside: avoid;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 5px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 8px 0;
+  }
+  .card {
+    background: #f9fafc;
+    border: 1px solid #e4e7ee;
+    border-radius: 9px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+  .card-orange {
+    border-top: 3px solid #fc8019;
+  }
+  .card-green {
+    border-top: 3px solid #16a34a;
+  }
+  .card-indigo {
+    border-top: 3px solid #4f46e5;
+  }
+  .card-rose {
+    border-top: 3px solid #e11d48;
+  }
+  .kpi {
+    background: #f7f7fa;
+    border: 1px solid #e4e7ee;
+    border-radius: 9px;
+    padding: 7px 8px;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .kpi strong {
+    display: block;
+    font-size: 14.5pt;
+    color: #fc8019;
+    font-weight: 800;
+  }
+  .kpi span {
+    font-size: 7.4pt;
+    color: #686b78;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Real-world example box */
+  .example-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin: 5px 0 0 0;
+    break-inside: avoid;
+  }
+  .example-label {
+    display: inline-block;
+    font-size: 7.2pt;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #166534;
+    background: #dcfce7;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 7.9pt;
+    break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th {
+    background: #1a1c26;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 5.5px 7px;
+    border: 1px solid #1a1c26;
+    font-size: 7.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  td {
+    padding: 5px 7px;
+    border: 1px solid #e4e7ee;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) td { background: #f9fafc; }
+  .badge-yes {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    font-size: 7.3pt;
+  }
+  .badge-no {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    font-size: 7.3pt;
+  }
+  .badge-partial {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    font-size: 7.3pt;
+  }
+  .badge-demo {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    font-size: 7.3pt;
+  }
+
+  /* Flow Diagram */
+  .flow-wrap {
+    margin: 10px 0 12px 0;
+    padding: 14px 10px;
+    background: #f7f7fa;
+    border: 1px solid #e4e7ee;
+    border-radius: 12px;
+    break-inside: avoid;
+  }
+  .code-pill {
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 7.9pt;
+    background: #eceef2;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #1a1c26;
+  }
+  .footer-note {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #e4e7ee;
+    font-size: 7.6pt;
+    color: #686b78;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div class="cover-orb-1"></div>
+  <div class="cover-orb-2"></div>
+
+  <div class="brand-row">
+    <div class="brand-logo">CS</div>
+    <div>
+      <div style="font-size:12pt;font-weight:800;letter-spacing:0.2px;">SWIGGY CAMPUSSYNC AI</div>
+      <div style="font-size:8.5pt;color:#b5bcca;">Food for Thought 2.0 • Innovation Competition Report</div>
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:2;margin-top:34px;">
+    <span class="tag-pill">Complete Project Documentation &amp; Case Study</span>
+    <h1 class="cover-title">Re-Imagining the<br/><span>Campus Food</span> Ecosystem</h1>
+    <p class="cover-tagline">“One Campus. One Community. Smarter Food Experiences.”</p>
+    <p class="cover-sub">
+      A comprehensive analysis of the real-world student food ordering problem, critical gaps inside
+      already-existing delivery platforms, our AI-powered multi-stakeholder solution, end-to-end
+      architecture, 30-Minute Campus Food Challenge walkthrough, and scalable business case for Swiggy.
+    </p>
+
+    <div class="cover-stats">
+      <div class="cover-stat"><strong>4 Roles</strong><span>Student • Partner<br/>Events • Ops</span></div>
+      <div class="cover-stat"><strong>5 → 1</strong><span>Rider Trip<br/>Batching Vision</span></div>
+      <div class="cover-stat"><strong>₹0 Fee</strong><span>Pooled Squad<br/>Delivery Demo</span></div>
+      <div class="cover-stat"><strong>90 Sec</strong><span>Live Interactive<br/>Challenge Demo</span></div>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <div>
+      <strong>Author / GitHub:</strong> RAHULKALEtech<br/>
+      <strong>Repository:</strong> github.com/RAHULKALEtech/swiggy-campussync-ai
+    </div>
+    <div style="text-align:right;">
+      <strong>Prototype Status:</strong> Working Web App (Demo Data)<br/>
+      <strong>Swiggy MCP Mode:</strong> Labelled Simulated Adapters
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EXECUTIVE SUMMARY ==================== -->
+<div class="section">
+  <div class="eyebrow">Section 01 • Executive Overview</div>
+  <h1 class="sec-title">Executive Summary</h1>
+  <p>
+    College campuses represent one of India’s densest, highest-frequency food ordering markets. Yet mainstream
+    food delivery apps treat every college student order as an isolated residential drop. This mismatch creates
+    high per-meal costs for students, chaotic peak-hour queues during short lecture breaks, inefficient single-order
+    rider trips at campus gates, and unpredictable demand whiplash for nearby partner kitchens.
+  </p>
+  <p>
+    <strong>Swiggy CampusSync AI</strong> solves these structural issues by turning campus dining into a
+    <strong>synchronized, group-first, AI-assisted ecosystem</strong>. Instead of building a basic delivery clone,
+    it unifies four distinct roles inside one synchronized application: <strong>Students</strong>,
+    <strong>Restaurant Partners</strong>, <strong>Campus Event Organizers</strong>, and
+    <strong>Admin / Swiggy Operations</strong>.
+  </p>
+
+  <div class="grid-4">
+    <div class="kpi"><strong>₹49 – ₹200</strong><span>Budget Genie Student Tiers</span></div>
+    <div class="kpi"><strong>5-Digit Code</strong><span>Smart Squad Pooling &amp; Split</span></div>
+    <div class="kpi"><strong>QR Hubs</strong><span>Verified Campus Drop Zones</span></div>
+    <div class="kpi"><strong>21 Modules</strong><span>Across 4 Connected Dashboards</span></div>
+  </div>
+
+  <div class="callout-info">
+    <strong>Prototype Transparency Notice:</strong> This report documents a complete, working React + TypeScript +
+    Vite web application. No live Swiggy MCP server was present in the build runtime (only documentation search was
+    detected). Accordingly, <strong>zero Swiggy MCP tool names or APIs were fabricated</strong>; all restaurant menus,
+    prices, Dineout slots, checkouts, and Campus Food Passport points are clearly labelled demonstration data driven
+    by modular adapters ready for future live MCP integration.
+  </div>
+</div>
+
+<!-- ==================== PROBLEM STATEMENT ==================== -->
+<div class="section">
+  <div class="eyebrow">Section 02 • Problem Identification</div>
+  <h1 class="sec-title">Problem Statement &amp; Real-World Campus Examples</h1>
+  <p>
+    Students live on tight daily budgets, rigid class schedules, and social group routines. However, current
+    ordering workflows break down repeatedly across six everyday campus scenarios:
+  </p>
+
+  <div class="grid-2">
+    <div class="card card-orange">
+      <h3>1. Delivery Fees Crush Small Student Budgets</h3>
+      <p>On an ₹80–₹100 lunch, a typical ₹35–₹45 solo delivery &amp; handling charge raises the meal price by <strong>35% to 55%</strong>.</p>
+      <div class="example-box">
+        <span class="example-label">Real-World Example</span>
+        <p style="margin:0;font-size:8.4pt;">
+          Five friends in Kaveri Hostel order ₹95 rice bowls separately at 1:00 PM. Each pays ~₹40 in delivery fees
+          — wasting <strong>₹200 extra</strong> across one friend group for food coming from the exact same street.
+        </p>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <h3>2. 20–30 Minute Class Breaks vs. Uncertain ETAs</h3>
+      <p>Between back-to-back lectures, students have only 20–30 minutes to order, walk to the gate, pay, and eat before attendance closes.</p>
+      <div class="example-box">
+        <span class="example-label">Real-World Example</span>
+        <p style="margin:0;font-size:8.4pt;">
+          Aarav’s DBMS lecture ends at 12:50 PM and AI Lab begins at 1:20 PM. A standard app quotes “28–42 min” with
+          no class-break cutoff, forcing him to skip lunch or arrive late waiting at Main Gate.
+        </p>
+      </div>
+    </div>
+
+    <div class="card card-indigo">
+      <h3>3. Group Dietary &amp; Budget Friction</h3>
+      <p>Friends rarely share the same budget or diet. Coordinating orders over WhatsApp takes 15 minutes of back-and-forth and manual UPI splitting.</p>
+      <div class="example-box">
+        <span class="example-label">Real-World Example</span>
+        <p style="margin:0;font-size:8.4pt;">
+          One squad mixes Priya (₹80 veg), Ananya (₹150 vegan), Rohan (₹200 non-veg), Aarav (₹100 veg), and Kabir (₹120 roll).
+          One friend ends up advancing ₹587 and chasing everyone for exact change after discounts.
+        </p>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <h3>4. Last-Mile Congestion &amp; Rider Idle Time</h3>
+      <p>Campuses restrict bikes past the main gate. Five separate orders create five rider calls, parking congestion, and lower rider hourly earnings.</p>
+      <div class="example-box">
+        <span class="example-label">Real-World Example</span>
+        <p style="margin:0;font-size:8.4pt;">
+          At 1:05 PM, 20 delivery riders wait outside Gate 2 holding single ₹90 bags, each spending 8–12 minutes calling
+          students across large hostels and academic blocks instead of completing high-value batched drops.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-orange">
+      <h3>5. Hackathon, Fest &amp; Workshop Food Chaos</h3>
+      <p>Events with 150–1,200 attendees trigger sudden unscheduled demand that jams campus cafeterias and leaves organizers scrambling with bulk paper lists.</p>
+      <div class="example-box">
+        <span class="example-label">Real-World Example</span>
+        <p style="margin:0;font-size:8.4pt;">
+          During a 36-hour AI hackathon (320 coders), midnight food breaks create 45-minute stall queues. Preordering
+          synchronized waves of veg/non-veg fuel packs solves both hunger and organizer logistics.
+        </p>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <h3>6. Unpredictable Kitchen Demand Whiplash</h3>
+      <p>Nearby restaurants face extreme spikes during exam weeks, Friday hostel nights, and rainy evenings — causing stockouts, delayed prep, and cancelled orders.</p>
+      <div class="example-box">
+        <span class="example-label">Real-World Example</span>
+        <p style="margin:0;font-size:8.4pt;">
+          When rain hits at 7:30 PM on Friday, orders jump sharply. Without campus event/weather-aware forecasting,
+          kitchens run out of rolls and packaging boxes right at peak revenue hours.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EXISTING PLATFORM GAPS ==================== -->
+<div class="section page-break">
+  <div class="eyebrow">Section 03 • Competitive &amp; Platform Gap Analysis</div>
+  <h1 class="sec-title">Existing Platform Problems That We Are Solving</h1>
+  <p>
+    Existing platforms (such as standard <strong>Swiggy, Zomato, or standalone college canteen apps</strong>) excel at
+    broad city-wide restaurant discovery, reliable urban dispatch, and digital payments. However, they are engineered
+    for <em>individual households and office workers</em> — leaving <strong>critical campus-specific gaps unsolved</strong>:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Capability / Dimension</th>
+        <th style="width:36%;">Problem in Already-Existing Platforms</th>
+        <th style="width:44%;">How Swiggy CampusSync AI Solves It</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Group Ordering &amp; Split Billing</strong></td>
+        <td><span class="badge-partial">Partial / Friction</span><br/>Users share a cart link, but often only 1 restaurant is supported, individual budget caps aren’t tracked, and 1 host manually chases friends for post-discount splits.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Smart Squad Ordering</strong> generates a 5-digit invite code, manages each member’s cart separately, applies group discounts, auto-calculates exact payable share per student, and waives pooled delivery fees.</td>
+      </tr>
+      <tr>
+        <td><strong>Budget-First Discovery</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Apps emphasize percentage promos or ₹299+ restaurant offers; finding a filling, high-protein meal strictly under ₹50, ₹80, or ₹100 requires manual menu scrolling.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Budget Genie</strong> offers 1-click budget tiers (₹50 / ₹80 / ₹100 / ₹150 / ₹200 / custom), dietary filters, student bundles, and a live <strong>Solo vs. Squad cost chart</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Class-Break Time Sync</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Only shows ASAP rolling ETAs. No way to lock prep &amp; pickup to an exact 20–30 min lecture gap or warn honestly when kitchen load makes a break unrealistic.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Break-Time Experience</strong> filters only prep-verified restaurants for each class break window and flags high-load slots where break delivery cannot be promised.</td>
+      </tr>
+      <tr>
+        <td><strong>Campus Drop Zones &amp; Handoff</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Generic GPS pins cause constant rider phone calls (“I’m at the gate near the tree”). Multiple single bags pile up without structured verification.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Smart Campus Pickup Hub</strong> provides 5 designated campus racks (Main Gate, CSE Dept, Library, Hostel, Cafeteria) with pickup instructions, interactive map, and <strong>QR-verified bag release</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Natural-Language Constraint AI</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Search relies on dish/restaurant keywords — cannot parse <em>“I have ₹100, need filling veg food in 20 min before lab.”</em></td>
+        <td><span class="badge-yes">Solved</span><br/><strong>AI Food Genie</strong> parses budget, minutes, diet, group size, and nutrition tags, returning ranked cards with transparent match scores, ETA, and <em>“Why recommended”</em> reasoning.</td>
+      </tr>
+      <tr>
+        <td><strong>Campus Events &amp; Bulk Preorders</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Hackathons and fests rely on ad-hoc WhatsApp spreadsheets or catering vendors with zero real-time preorder tracking.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Campus Event Mode</strong> lets organizers publish venues, cutoffs, and meal packages directly to students with live unit booking bars and attach-rate analytics.</td>
+      </tr>
+      <tr>
+        <td><strong>Demand Prediction for Kitchens</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Partner apps mainly display historical orders after the rush happens — giving no predictive warning for exam weeks, fests, or rain surges.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>AI Campus Demand Predictor</strong> forecasts expected order volume, squad share, peak windows, rider batch counts, and kitchen prep checklists from campus signals.</td>
+      </tr>
+      <tr>
+        <td><strong>Social Food Communities</strong></td>
+        <td><span class="badge-no">Gap</span><br/>Transactional ordering treats every session in isolation; no recurring hostel clubs or shared group challenges.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Food Squad Communities</strong> create recurring meal habits (e.g., Friday Night Biryani Club, Under-₹100 Smart Eaters) that boost organic retention.</td>
+      </tr>
+      <tr>
+        <td><strong>Dineout &amp; Delivery Synergy</strong></td>
+        <td><span class="badge-partial">Siloed</span><br/>Daily student delivery rarely funnels groups into Dineout restaurant offers for birthdays, project wins, or weekend hangouts.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Dineout Squad</strong> lets students filter hangout spots by group size, compare group discounts, and preview slot availability right inside the same campus ecosystem.</td>
+      </tr>
+      <tr>
+        <td><strong>Campus Loyalty &amp; Exploration</strong></td>
+        <td><span class="badge-partial">Generic</span><br/>Standard paid memberships (like One) don’t gamify trying new student partners, keeping budgets under ₹100, or choosing hub pickups.</td>
+        <td><span class="badge-yes">Solved</span><br/><strong>Campus Food Passport</strong> introduces daily/weekly exploration challenges, streak points, badges, and redeemable demo offers tied to smart campus habits.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Core Insight:</strong> Standard food apps optimize for <em>speed to one doorstep</em>. CampusSync AI optimizes for
+    <strong>affordability, predictability, and batch efficiency across a dense community</strong> — solving the exact
+    structural mismatch that currently makes college ordering expensive for students and low-margin for platforms.
+  </div>
+</div>
+
+<!-- ==================== OUR SOLUTION & ARCHITECTURE ==================== -->
+<div class="section page-break">
+  <div class="eyebrow">Section 04 • Solution &amp; End-to-End Working</div>
+  <h1 class="sec-title">How Swiggy CampusSync AI Solves the Problem</h1>
+
+  <p>
+    CampusSync AI acts as an intelligent coordination layer connecting students, kitchens, riders, event clubs, and
+    Swiggy ops through a single synchronized workflow:
+  </p>
+
+  <!-- Inline SVG Architecture Diagram -->
+  <div class="flow-wrap">
+    <svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#fc8019"/>
+        </marker>
+        <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+        </marker>
+      </defs>
+      <!-- Nodes -->
+      <rect x="10" y="20" width="132" height="62" rx="10" fill="#fc8019"/>
+      <text x="76" y="45" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">1. Students &amp; Squad</text>
+      <text x="76" y="61" text-anchor="middle" fill="#fff7f0" font-size="8.5">Budget • Diet • Break</text>
+
+      <rect x="172" y="20" width="132" height="62" rx="10" fill="#1a1c26"/>
+      <text x="238" y="45" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2. AI Food Genie</text>
+      <text x="238" y="61" text-anchor="middle" fill="#ffb57a" font-size="8.5">Constraint Parsing</text>
+
+      <rect x="334" y="20" width="132" height="62" rx="10" fill="#fc8019"/>
+      <text x="400" y="45" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">3. Smart Squad Cart</text>
+      <text x="400" y="61" text-anchor="middle" fill="#fff7f0" font-size="8.5">5-Digit • Split • ₹0 Fee</text>
+
+      <rect x="496" y="20" width="122" height="62" rx="10" fill="#16a34a"/>
+      <text x="557" y="45" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">4. Partner Kitchen</text>
+      <text x="557" y="61" text-anchor="middle" fill="#dcfce7" font-size="8.5">Status Sync • AI Prep</text>
+
+      <rect x="646" y="20" width="104" height="62" rx="10" fill="#0ea5e9"/>
+      <text x="698" y="45" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">5. Pickup Hub</text>
+      <text x="698" y="61" text-anchor="middle" fill="#e0f2fe" font-size="8.5">QR Code Release</text>
+
+      <!-- Bottom Row -->
+      <rect x="10" y="116" width="180" height="54" rx="10" fill="#4f46e5"/>
+      <text x="100" y="139" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">Event Organizer Console</text>
+      <text x="100" y="155" text-anchor="middle" fill="#e0e7ff" font-size="8.5">Hackathons • Fests • Bulk Packs</text>
+
+      <rect x="236" y="116" width="230" height="54" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+      <text x="351" y="139" text-anchor="middle" fill="#1a1c26" font-size="10.5" font-weight="800">swiggyMcpAdapter.ts (SIMULATED_DEMO)</text>
+      <text x="351" y="155" text-anchor="middle" fill="#4f46e5" font-size="8.2">Clean boundary • Live Activity Log Panel</text>
+
+      <rect x="510" y="116" width="240" height="54" rx="10" fill="#1a1c26"/>
+      <text x="630" y="139" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">Admin / Swiggy Ops Command</text>
+      <text x="630" y="155" text-anchor="middle" fill="#d8dce5" font-size="8.5">GMV • Heatmaps • Rider Batch Metrics</text>
+
+      <!-- Arrows Top -->
+      <line x1="142" y1="51" x2="169" y2="51" stroke="#fc8019" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="304" y1="51" x2="331" y2="51" stroke="#fc8019" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="466" y1="51" x2="493" y2="51" stroke="#fc8019" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="618" y1="51" x2="643" y2="51" stroke="#fc8019" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Connectors Bottom -->
+      <line x1="76" y1="116" x2="76" y2="85" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowDark)"/>
+      <line x1="400" y1="82" x2="365" y2="114" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowDark)"/>
+      <line x1="466" y1="143" x2="507" y2="143" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arrowDark)"/>
+      <line x1="557" y1="82" x2="590" y2="114" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowDark)"/>
+      <line x1="698" y1="82" x2="665" y2="114" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowDark)"/>
+    </svg>
+  </div>
+
+  <h2>How Every Stakeholder Wins</h2>
+  <div class="grid-4">
+    <div class="card card-orange">
+      <h3>Students</h3>
+      <ul style="font-size:8pt;padding-left:14px;">
+        <li>₹0 pooled delivery fee</li>
+        <li>Exact class-break alignment</li>
+        <li>Auto-split bills by member</li>
+        <li>AI meal discovery by budget</li>
+        <li>Queue-free event preorders</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3>Delivery Partners</h3>
+      <ul style="font-size:8pt;padding-left:14px;">
+        <li>5→1 consolidated hub drops</li>
+        <li>Zero searching inside hostels</li>
+        <li>Fast QR handoff at rack</li>
+        <li>Higher orders/hour potential</li>
+        <li>Clearer campus routing</li>
+      </ul>
+    </div>
+    <div class="card card-indigo">
+      <h3>Restaurants</h3>
+      <ul style="font-size:8pt;padding-left:14px;">
+        <li>3–4× larger batch baskets</li>
+        <li>AI peak &amp; weather forecasts</li>
+        <li>Prep checklists before rush</li>
+        <li>Predictable event preorders</li>
+        <li>Better off-peak utilization</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>Swiggy Ecosystem</h3>
+      <ul style="font-size:8pt;padding-left:14px;">
+        <li>Lower last-mile cost/order</li>
+        <li>Early high-LTV user habit</li>
+        <li>Cross-sell into Dineout</li>
+        <li>Event SaaS growth channel</li>
+        <li>Rich campus demand data</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Complete Module Inventory (Implemented Across 4 Dashboards)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Role</th>
+        <th style="width:80%;">Working Interactive Modules</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Student</strong><br/><span style="font-size:7.4pt;color:#686b78;">10 Modules</span></td>
+        <td>Dashboard Overview • <strong>AI Food Genie</strong> (NL prompt parser + combo builder) • <strong>Smart Squad Ordering</strong> (5-digit code, member carts, split calculator, checkout, history) • <strong>Budget Genie</strong> (₹50–₹200+ &amp; Solo vs Squad chart) • <strong>Campus Food Radar</strong> • <strong>Break-Time &amp; Smart Pickup Hub</strong> (map + QR pass + verifier) • Food Squad Communities • Dineout Squad • Campus Event Preorders • Campus Food Passport (challenges, badges &amp; demo vault).</td>
+      </tr>
+      <tr>
+        <td><strong>Restaurant Partner</strong><br/><span style="font-size:7.4pt;color:#686b78;">4 Modules</span></td>
+        <td>Partner Analytics (orders, revenue, AOV, actual vs. AI forecast area chart) • <strong>Live Squad Orders</strong> (1-click status sync back to Student view) • <strong>AI Campus Demand Predictor</strong> (interactive day, slot, category, event &amp; weather simulator) • Menu &amp; Prep-Time Matrix.</td>
+      </tr>
+      <tr>
+        <td><strong>Event Organizer</strong><br/><span style="font-size:7.4pt;color:#686b78;">3 Modules</span></td>
+        <td>Events Console (attach rate &amp; attendance vs. preorder chart) • <strong>Create Event Form</strong> (publishes live directly into Student Events tab) • Bulk Food Packages unit tracker.</td>
+      </tr>
+      <tr>
+        <td><strong>Admin / Swiggy Ops</strong><br/><span style="font-size:7.4pt;color:#686b78;">4 Modules</span></td>
+        <td>Command Center (students, GMV, orders, active squads, trend line) • <strong>Demand Heatmaps</strong> (Day × Time Slot density matrix) • Hubs &amp; Partners Ops • <strong>Business Case &amp; Pitch</strong> (Food for Thought 2.0 leadership summary).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Cross-Role Live Synchronization</h2>
+  <p>
+    Every view shares one reactive state store (<span class="code-pill">src/store/AppContext.tsx</span>) backed by
+    <span class="code-pill">localStorage</span> persistence (plus a one-click Reset button in the sidebar). When a
+    student checks out a squad, it immediately appears in the <strong>Restaurant Partner Live Queue</strong> and
+    <strong>Admin Order History</strong>. When the partner clicks <em>“Start Preparing”</em> or <em>“Arrived at Pickup Hub”</em>,
+    the student’s progress bar and <strong>Hub Pickup QR Pass</strong> update immediately.
+  </p>
+</div>
+
+<!-- ==================== SIGNATURE DEMO WALKTHROUGH ==================== -->
+<div class="section page-break">
+  <div class="eyebrow">Section 05 • Interactive Proof of Concept</div>
+  <h1 class="sec-title">Main Demo: “The 30-Minute Campus Food Challenge”</h1>
+  <p>
+    Accessible directly from the <strong>“90s Challenge”</strong> button in the app header, this guided 10-step journey
+    proves the entire end-to-end CampusSync value proposition in approximately 90 seconds using five students with
+    different diets and budgets:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Budget / Diet</th>
+        <th>Selected Demo Meal</th>
+        <th>Regular Price</th>
+        <th>Group Off (15%)</th>
+        <th>Payable Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Aarav Mehta</strong> (Host)</td>
+        <td>₹100 • Veg</td>
+        <td>Rajma Chawal Power Bowl (Campus Bowl Lab)</td>
+        <td>₹95</td>
+        <td style="color:#166534;">-₹14</td>
+        <td><strong>₹81</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Priya Nair</strong></td>
+        <td>₹80 • Veg</td>
+        <td>Chole Kulche Value Box (Campus Bowl Lab)</td>
+        <td>₹79</td>
+        <td style="color:#166534;">-₹12</td>
+        <td><strong>₹67</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Ananya Rao</strong></td>
+        <td>₹150 • Vegan</td>
+        <td>Quinoa Chickpea Harvest Bowl (GreenFuel)</td>
+        <td>₹145</td>
+        <td style="color:#166534;">-₹22</td>
+        <td><strong>₹123</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Rohan Kulkarni</strong></td>
+        <td>₹200 • Non-Veg</td>
+        <td>Hyderabadi Chicken Dum Biryani (Deccan Squad)</td>
+        <td>₹169</td>
+        <td style="color:#166534;">-₹25</td>
+        <td><strong>₹144</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Kabir Sharma</strong></td>
+        <td>₹120 • Flex</td>
+        <td>Crispy Paneer Tikka Kathi Roll (Wrap &amp; Roll)</td>
+        <td>₹99</td>
+        <td style="color:#166534;">-₹15</td>
+        <td><strong>₹84</strong></td>
+      </tr>
+      <tr style="background:#fff7f0 !important;font-weight:800;">
+        <td colspan="3" style="background:#fff7f0 !important;">TOTAL POOLED SQUAD #30599 (5 Students • 1 Pickup Hub Drop)</td>
+        <td style="background:#fff7f0 !important;">₹587</td>
+        <td style="background:#fff7f0 !important;color:#166534;">-₹88</td>
+        <td style="background:#fff7f0 !important;color:#fc8019;font-size:9.5pt;">₹499</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3">
+    <div class="kpi"><strong>5 → 1</strong><span>Rider Trips Batched to CSE Hub</span></div>
+    <div class="kpi"><strong style="color:#16a34a;">₹248</strong><span>Total Savings (₹88 off + ₹160 fee)</span></div>
+    <div class="kpi"><strong style="color:#4f46e5;">₹499</strong><span>Pooled Batch Basket Value</span></div>
+  </div>
+
+  <h2>10-Step Execution Flow</h2>
+  <div class="grid-2">
+    <div class="card">
+      <ol style="margin:0;padding-left:18px;font-size:8.4pt;line-height:1.58;">
+        <li><strong>Create Squad:</strong> Aarav opens Challenge Squad <span class="code-pill">#30599</span>.</li>
+        <li><strong>4 Friends Join:</strong> Priya, Ananya, Rohan &amp; Kabir join via the 5-digit code.</li>
+        <li><strong>Select Meals:</strong> Each picks an eligible meal inside their personal budget.</li>
+        <li><strong>AI Combo Check:</strong> AI verifies budgets, diets &amp; synced 12-min prep window.</li>
+        <li><strong>Auto-Split Calc:</strong> Exact per-student payable total calculated with ₹0 fee.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <ol start="6" style="margin:0;padding-left:18px;font-size:8.4pt;line-height:1.58;">
+        <li><strong>Assign Hub:</strong> Selects <em>CSE Department — Turing Block Atrium</em>.</li>
+        <li><strong>Dispatch Order:</strong> Runs <span class="code-pill">simulateSquadCheckout()</span> &amp; logs MCP trace.</li>
+        <li><strong>Kitchen Status:</strong> Restaurant dashboard moves status to <span class="code-pill">PREPARING → AT_HUB</span>.</li>
+        <li><strong>QR Verification:</strong> Host gets scannable prototype QR pass to release the bag.</li>
+        <li><strong>Admin Analytics:</strong> Command Center logs GMV, orders &amp; batch impact.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>Transparency: Real Functionality vs. Simulated Data &amp; Swiggy MCP</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Layer / Capability</th>
+        <th style="width:16%;">Mode</th>
+        <th style="width:56%;">Implementation Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>4-Role UI, Forms, Validation &amp; Sync</td>
+        <td><span class="badge-yes">REAL</span></td>
+        <td>Interactive React 18 + TypeScript app with live cross-role context &amp; <span class="code-pill">localStorage</span> persistence.</td>
+      </tr>
+      <tr>
+        <td>AI Food Genie &amp; Demand Predictor</td>
+        <td><span class="badge-demo">LOCAL AI DEMO</span></td>
+        <td>Deterministic constraint parser (<span class="code-pill">aiEngine.ts</span>); ready to plug into Gemini/OpenAI via <span class="code-pill">.env</span>.</td>
+      </tr>
+      <tr>
+        <td>QR Pass Generation &amp; Charts</td>
+        <td><span class="badge-yes">REAL</span></td>
+        <td>Valid scannable SVGs via <span class="code-pill">qrcode.react</span> &amp; interactive charts via <span class="code-pill">recharts</span> (on demo data).</td>
+      </tr>
+      <tr>
+        <td>Optional Node.js REST API</td>
+        <td><span class="badge-yes">REAL</span></td>
+        <td>Zero-dependency server (<span class="code-pill">server/index.js</span>) exposing <span class="code-pill">/api/health</span> and <span class="code-pill">/api/squads</span> on port 4000.</td>
+      </tr>
+      <tr>
+        <td>Swiggy MCP Server</td>
+        <td><span class="badge-partial">NOT CONNECTED</span></td>
+        <td>Only <span class="code-pill">google-developer-knowledge</span> existed in the runtime. <strong>Zero Swiggy MCP tool names were fabricated.</strong></td>
+      </tr>
+      <tr>
+        <td>Menus, Prices, Dineout, Checkout &amp; Rewards</td>
+        <td><span class="badge-demo">SIMULATED_DEMO</span></td>
+        <td>Served through <span class="code-pill">swiggyMcpAdapter.ts</span> &amp; streamed transparently inside the Integration Activity Panel.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== BUSINESS CASE & APPENDIX ==================== -->
+<div class="section page-break">
+  <div class="eyebrow">Section 06 • Business Strategy &amp; Scalability</div>
+  <h1 class="sec-title">Business Case, Rollout Plan &amp; Technical Appendix</h1>
+
+  <div class="callout-dark">
+    <h3>The Pitch to Swiggy Leadership</h3>
+    <p>
+      <strong>Why Students Need This:</strong> It cuts the painful fee overhead on ₹80–₹120 daily meals, respects short
+      20–30 minute lecture breaks, and removes group decision &amp; split-bill friction.<br/>
+      <strong>Why Swiggy Should Build This:</strong> Consolidating 5 hostel drops into 1 QR hub trip transforms unit
+      economics, increases pooled basket sizes to 3–4× solo value, wins future high-LTV urban earners during college,
+      and drives cross-ecosystem growth into <strong>Dineout Squad</strong> and campus event catering.
+    </p>
+  </div>
+
+  <h2>Illustrative 3-Phase Rollout Roadmap</h2>
+  <div class="grid-3">
+    <div class="card card-orange">
+      <div style="font-size:7.6pt;font-weight:800;color:#fc8019;">PHASE 1 • PILOT (MONTHS 1–3)</div>
+      <h3>5 Residential Campuses</h3>
+      <p style="font-size:8.2pt;">Onboard 25 student-friendly partner kitchens, install low-capex QR pickup racks at Main Gate / Hostels / Academic Blocks, and validate 5→1 batch adoption.</p>
+    </div>
+    <div class="card card-indigo">
+      <div style="font-size:7.6pt;font-weight:800;color:#4f46e5;">PHASE 2 • GROWTH (MONTHS 4–8)</div>
+      <h3>Event Mode &amp; Dineout Pull</h3>
+      <p style="font-size:8.2pt;">Expand preorder waves across 50 college fests and hackathons, launch recurring hostel food communities, and connect group Dineout table booking offers.</p>
+    </div>
+    <div class="card card-green">
+      <div style="font-size:7.6pt;font-weight:800;color:#16a34a;">PHASE 3 • SCALE (MONTH 9+)</div>
+      <h3>1,000+ Campus AI Network</h3>
+      <p style="font-size:8.2pt;">Feed live AI Demand Predictor forecasts directly into partner kitchen prep screens and automated rider batch dispatch via live Swiggy MCP / API tooling.</p>
+    </div>
+  </div>
+  <p style="font-size:7.8pt;color:#686b78;margin-top:2px;">
+    <em>*Note: Target adoption, basket AOV (3–4×), and squad share (~68%) figures represent illustrative competition hypotheses rather than verified Swiggy production metrics.</em>
+  </p>
+
+  <h2>Technical Stack &amp; Repository Overview</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Core Technology Stack</h3>
+      <ul style="font-size:8.3pt;">
+        <li><strong>Frontend:</strong> React 18.3, TypeScript 5.7, Vite 6</li>
+        <li><strong>Styling:</strong> Tailwind CSS 3.4 (Swiggy orange, white &amp; charcoal)</li>
+        <li><strong>Analytics:</strong> Recharts 2.15 (Area, Bar, Line, Pie + Heatmap)</li>
+        <li><strong>QR System:</strong> <span class="code-pill">qrcode.react</span> (live SVG verification pass)</li>
+        <li><strong>Icons:</strong> <span class="code-pill">lucide-react</span></li>
+        <li><strong>Backend (Optional):</strong> Zero-dependency Node.js HTTP API</li>
+        <li><strong>Production Path:</strong> Supabase/Firebase + live LLM + Swiggy MCP</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Quick Start &amp; Demo Codes</h3>
+      <ul style="font-size:8.3pt;">
+        <li><strong>Clone:</strong> <span class="code-pill">github.com/RAHULKALEtech/swiggy-campussync-ai</span></li>
+        <li><strong>Install:</strong> <span class="code-pill">npm install</span></li>
+        <li><strong>Run App:</strong> <span class="code-pill">npm run dev</span> (http://localhost:5173)</li>
+        <li><strong>Demo API:</strong> <span class="code-pill">npm run server</span> (http://localhost:4000)</li>
+        <li><strong>Build:</strong> <span class="code-pill">npm run build</span> (<span class="code-pill">tsc -b &amp;&amp; vite build</span>)</li>
+        <li><strong>Pre-loaded Squad Codes:</strong> <span class="code-pill">48291</span>, <span class="code-pill">73105</span>, <span class="code-pill">90412</span></li>
+        <li><strong>Challenge Squad Code:</strong> <span class="code-pill">30599</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Included Demonstration Dataset (<span class="code-pill">src/data/demoData.ts</span>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Entity</th>
+        <th>Count</th>
+        <th>Sample Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Campuses &amp; Pickup Hubs</td>
+        <td>2 / 7 Hubs</td>
+        <td>NIT Horizon (Main Gate, CSE Dept, Library, Hostel Entrance, Cafeteria) + Apex University preview.</td>
+      </tr>
+      <tr>
+        <td>Student Profiles</td>
+        <td>5</td>
+        <td>Aarav (₹100 Veg), Ananya (₹150 Vegan), Rohan (₹200 Non-Veg), Priya (₹80 Veg), Kabir (₹120 Flex).</td>
+      </tr>
+      <tr>
+        <td>Partner Restaurants</td>
+        <td>5</td>
+        <td>Campus Bowl Lab, Udupi Byte Express, Wrap &amp; Roll Syndicate, Deccan Squad Biryani, GreenFuel Café.</td>
+      </tr>
+      <tr>
+        <td>Menu Items</td>
+        <td>20</td>
+        <td>Bowls, Thali, Rolls, Biryani, South Indian, Snacks, Burgers, Healthy, Beverages &amp; Desserts (₹49–₹169).</td>
+      </tr>
+      <tr>
+        <td>Squads, Events &amp; Clubs</td>
+        <td>3 / 3 / 4</td>
+        <td>3 active squads, 3 events (Hackathon, Cultural Fest, Night Cricket), 4 communities, 4 break windows.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Production Enhancement Checklist</h2>
+  <ul style="font-size:8.5pt;">
+    <li>Replace <span class="code-pill">localStorage</span> state with real-time multi-device <strong>Supabase / Firebase</strong> sync.</li>
+    <li>Swap <span class="code-pill">swiggyMcpAdapter.ts</span> stubs with authenticated, inspected <strong>Swiggy MCP</strong> tools and live Dineout booking APIs.</li>
+    <li>Connect <span class="code-pill">aiEngine.ts</span> to a secure backend proxy using Gemini / OpenAI with structured output schemas.</li>
+    <li>Integrate live UPI split-payment settlement and hardware smart-locker QR verification at pilot campuses.</li>
+    <li>Deploy a public shareable preview link on Vercel, Netlify, or GitHub Pages alongside a recorded 90-second video walkthrough.</li>
+  </ul>
+
+  <div class="footer-note">
+    <span><strong>Swiggy CampusSync AI</strong> — Food for Thought 2.0 Project Report</span>
+    <span>github.com/RAHULKALEtech/swiggy-campussync-ai • Prototype / Demo Data</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -310,6 +310,7 @@ npm run preview   # Preview production build locally
 ---
 
 ## 12. Documentation Index
+- **[Swiggy_CampusSync_AI_Project_Report.pdf](./Swiggy_CampusSync_AI_Project_Report.pdf)** — Complete 6-page competition PDF report (problem statement, real-world examples, existing platform gaps, solution, architecture, 30-Min Challenge math & business case)
 - **[README.md](./README.md)** — Full product overview, problem/solution, working flow, demo guide & business case
 - **[ARCHITECTURE.md](./ARCHITECTURE.md)** — Technical architecture, state sync & future production hooks
 - **[MCP_INTEGRATION.md](./MCP_INTEGRATION.md)** — MCP environment inspection, simulated adapter contract & limitations
