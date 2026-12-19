@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    background-color: #f7f7fa;
+    color: #282c3f;
+  }
+
+  /* Custom refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8dce5;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b5bcca;
+  }
+}
+
+@layer components {
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-dark {
+    background: rgba(26, 28, 38, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-charcoal-100 shadow-card transition-all duration-200;
+  }
+
+  .card-interactive {
+    @apply bg-white rounded-2xl border border-charcoal-100 shadow-card transition-all duration-200 hover:shadow-card-hover hover:border-swiggy-200 hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-swiggy-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-swiggy-600 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-charcoal-200 px-4 py-2.5 text-sm font-semibold text-charcoal-800 transition-all duration-150 hover:bg-charcoal-50 hover:border-charcoal-300 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-charcoal-900 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-charcoal-800 active:scale-[0.98];
+  }
+
+  .pill-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-charcoal-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-800 placeholder:text-charcoal-400 outline-none transition-all focus:border-swiggy-500 focus:ring-2 focus:ring-swiggy-100;
+  }
+}
+
+/* Veg / Non-Veg Swiggy Indicator */
+.diet-veg {
+  @apply inline-flex h-4 w-4 items-center justify-center rounded-[4px] border-[1.5px] border-emerald-600;
+}
+.diet-veg::after {
+  content: '';
+  @apply h-2 w-2 rounded-full bg-emerald-600;
+}
+.diet-nonveg {
+  @apply inline-flex h-4 w-4 items-center justify-center rounded-[4px] border-[1.5px] border-rose-600;
+}
+.diet-nonveg::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #e11d48;
+}
+
+.gradient-swiggy {
+  background: linear-gradient(135deg, #fc8019 0%, #ff5a1f 55%, #e54d0a 100%);
+}
+
+.gradient-obsidian {
+  background: linear-gradient(135deg, #1a1c26 0%, #282c3f 100%);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f1f5 25%, #e4e6ed 50%, #f0f1f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
